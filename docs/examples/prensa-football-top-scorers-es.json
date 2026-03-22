@@ -1,0 +1,10 @@
+{
+  "asset": "prensa-football",
+  "template": "top-scorers",
+  "language": "es",
+  "platform": "twitter",
+  "title": "Goleadores de la fecha — Primera División",
+  "body": "Top 5 goleadores tras la fecha 12:\n\n1. Vargas (Colo Colo) — 9 goles\n2. Castillo (U. Católica) — 8\n3. Ormeño (Palestino) — 7\n4. Zampedri (U. Española) — 6\n5. Garrido (O'Higgins) — 5\n\n#PrensaFootball #PrimeraDivision #Chile",
+  "hashtags": ["PrensaFootball", "PrimeraDivision", "Chile"],
+  "charCount": 178
+}
