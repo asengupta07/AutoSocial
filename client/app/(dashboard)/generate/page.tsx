@@ -102,6 +102,7 @@ function GenerateContent() {
   const [selectedAsset, setSelectedAsset] = useState<string>("");
   const [selectedTemplate, setSelectedTemplate] = useState<string>("");
   const [selectedLanguage, setSelectedLanguage] = useState<string>("");
+  const [selectedPlatform, setSelectedPlatform] = useState<string>("all");
   const [selectedGameId, setSelectedGameId] = useState<string>("");
   const [trendTopic, setTrendTopic] = useState<{ title: string; relatedQueries?: string[] } | null>(null);
   const [upcomingGames, setUpcomingGames] = useState<NbaGame[]>([]);
@@ -111,6 +112,7 @@ function GenerateContent() {
     title: string;
     body: string;
     hashtags: string[];
+    platform: string;
     _id: string;
   } | null>(null);
 
@@ -193,6 +195,7 @@ function GenerateContent() {
           asset: selectedAsset,
           template: selectedTemplate,
           language: selectedLanguage || currentAsset?.languages[0],
+          targetPlatform: selectedPlatform !== "all" ? selectedPlatform : undefined,
           gameId: showGamePicker && selectedGameId ? parseInt(selectedGameId, 10) : undefined,
           trendTopic:
             selectedTemplate === "trending-reaction" && trendTopic
@@ -359,7 +362,25 @@ function GenerateContent() {
             </div>
           )}
 
-          {/* Step 3b: Language (if multi-language asset) */}
+          {/* Step 3c: Platform (X vs Instagram) */}
+          <div>
+            <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+              Platform (optional)
+            </h2>
+            <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
+              <SelectTrigger className="w-56">
+                <SelectValue placeholder="Let AI choose" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Auto (AI chooses)</SelectItem>
+                <SelectItem value="twitter">X / Twitter (280 chars)</SelectItem>
+                <SelectItem value="instagram">Instagram (up to 2200 chars)</SelectItem>
+                <SelectItem value="facebook">Facebook (up to 2200 chars)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Step 3d: Language (if multi-language asset) */}
           {currentAsset && currentAsset.languages.length > 1 && (
             <div>
               <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
@@ -419,11 +440,18 @@ function GenerateContent() {
             {result ? (
               <>
                 <CardHeader>
-                  <div className="flex items-center gap-2 mb-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    <span className="text-xs text-green-400 font-medium">
-                      Generated Successfully
-                    </span>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-400" />
+                      <span className="text-xs text-green-400 font-medium">
+                        Generated Successfully
+                      </span>
+                    </div>
+                    {result.platform && (
+                      <Badge variant="outline" className="text-xs capitalize">
+                        {result.platform === "twitter" ? "X" : result.platform}
+                      </Badge>
+                    )}
                   </div>
                   <CardTitle className="text-lg">{result.title}</CardTitle>
                 </CardHeader>

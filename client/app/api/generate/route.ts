@@ -16,6 +16,7 @@ export async function POST(request: NextRequest) {
       asset: assetSlug,
       template,
       language,
+      targetPlatform,
       fixtureId,
       gameId,
       trendTopic,
@@ -107,11 +108,12 @@ export async function POST(request: NextRequest) {
       sportsData,
       trendData,
       trendTopic: trendTopic || undefined,
+      targetPlatform: targetPlatform || undefined,
     };
 
     const generated = await generatePost(promptCtx);
 
-    // Save as draft
+    // Save as draft (use targetPlatform if user selected, else Gemini's choice)
     const post = await Post.create({
       asset: assetSlug,
       template,
@@ -119,7 +121,7 @@ export async function POST(request: NextRequest) {
       title: generated.title,
       body: generated.body,
       hashtags: generated.hashtags,
-      platform: generated.platform,
+      platform: targetPlatform || generated.platform,
       visualSuggestions: generated.visualSuggestions,
       status: "draft",
       sourceData: { sportsData, trendData, trendTopic },

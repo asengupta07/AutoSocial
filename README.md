@@ -152,7 +152,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - [Architecture](docs/architecture.md) — Data flow, components, Mermaid diagrams
 - [Technical Note](docs/TECHNICAL_NOTE.md) — Tech choices, limitations, roadmap
-- [Generated Examples](docs/examples/) — Sample posts (2+ assets, 2+ languages, 2+ platforms)
+- [Generated Examples](docs/examples/) — Sample posts (2+ assets, 2+ languages, 2+ platforms). Run `cd client && npm run export-examples` to refresh from DB.
 
 ---
 

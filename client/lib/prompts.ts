@@ -53,6 +53,15 @@ Reference: La Roja, la Primera División, Copa Chile, Copa Libertadores.`,
   },
 } as const;
 
+// ─── Platform override ───────────────────────────────────────
+const PLATFORM_LIMITS: Record<string, number> = { twitter: 280, instagram: 2200, facebook: 2200 };
+
+function platformInstruction(ctx: PromptContext): string {
+  if (!ctx.targetPlatform || ctx.targetPlatform === "all") return "";
+  const limit = PLATFORM_LIMITS[ctx.targetPlatform] ?? 400;
+  return `\nTARGET PLATFORM: ${ctx.targetPlatform}. Output platform="${ctx.targetPlatform}". Body MUST be max ${limit} chars.`;
+}
+
 // ─── Template Prompts ───────────────────────────────────────
 
 function getPostMatchPrompt(ctx: PromptContext): string {
@@ -70,7 +79,7 @@ REQUIREMENTS:
 - Include the final score prominently
 - Mention key moments, goal scorers, and standout performances
 - Add relevant hashtags (3-5)
-- BODY LENGTH: Twitter/X = max 280 chars | Instagram/Facebook = max 2200 chars | all = max 400 chars. Choose platform and respect its limit strictly.
+- BODY LENGTH: Twitter/X = max 280 chars | Instagram/Facebook = max 2200 chars | all = max 400 chars. Choose platform and respect its limit strictly.${platformInstruction(ctx)}
 - Title should be a punchy headline (max 100 chars)
 
 Respond in the exact JSON format specified.`;
@@ -98,7 +107,7 @@ REQUIREMENTS:
 - Build excitement using the SPECIFIC matchup (team names, venue, time)
 - Include standings/W-L records from the data if available
 - Add relevant hashtags (3-5)
-- BODY LENGTH: Twitter/X = max 280 chars | Instagram/Facebook = max 2200 chars. Respect platform limit.
+- BODY LENGTH: Twitter/X = max 280 chars | Instagram/Facebook = max 2200 chars. Respect platform limit.${platformInstruction(ctx)}
 - Title should be a punchy headline with team names (max 100 chars)
 - Include a visualSuggestions field: a short image/carousel prompt (e.g. "Split graphic: team logos, matchup date, stadium silhouette") for social media visuals
 
@@ -125,7 +134,7 @@ REQUIREMENTS:
 - If data is from news articles, extract and cite key facts from headlines/summaries
 - Format as a text infographic (numbered list, key stats) when possible
 - Add relevant hashtags (3-5)
-- BODY LENGTH: Twitter/X = max 280 chars | Instagram = max 2200 chars
+- BODY LENGTH: Twitter/X = max 280 chars | Instagram = max 2200 chars.${platformInstruction(ctx)}
 - Title should be a punchy headline (max 100 chars)
 
 Respond in the exact JSON format specified.`;
@@ -159,7 +168,7 @@ REQUIREMENTS:
 - Connect it back to your sport/team where possible
 - Make it feel timely and reactive — like breaking news
 - Add trending hashtags + brand hashtags (3-6)
-- BODY LENGTH: Twitter/X = max 280 chars | Instagram/Facebook = max 2200 chars
+- BODY LENGTH: Twitter/X = max 280 chars | Instagram/Facebook = max 2200 chars.${platformInstruction(ctx)}
 - Title should be a punchy headline (max 100 chars)
 
 Respond in the exact JSON format specified.`;
