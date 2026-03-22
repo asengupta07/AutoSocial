@@ -26,7 +26,6 @@
 1. **No real social publishing** — Cron only updates `status` to `published`; no Twitter/Instagram API integration.
 2. **No optimal timing logic** — Scheduling is manual; no algorithm for “best time to post.”
 3. **Twitter/X trends not implemented** — Only Google Trends and News.
-4. **Sportmonks not integrated** — Additional sports data source planned.
 5. **BallDontLie limits** — No league leaders (top scorers) on free tier; NBA uses standings only for top-scorers template.
 6. **Single-region trends** — Trend regions are per-asset but not multi-region at once.
 

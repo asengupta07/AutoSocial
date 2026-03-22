@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "bun scripts/seed.ts",
-    "export-examples": "bun scripts/export-examples.ts"
+    "export-examples": "bun scripts/export-examples.ts",
+    "clear-trends-cache": "bun scripts/clear-trends-cache.ts"
   },
   "dependencies": {
     "@google/genai": "^1.46.0",
